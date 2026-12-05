@@ -1,0 +1,6 @@
+{
+  "name": "Conclude AI",
+  "description": "Automated Multimodal Meeting Intelligence Platform with verifiable Minutes of the Meeting, slide extraction, click-to-verify timestamps, and decision contradiction alerts.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
