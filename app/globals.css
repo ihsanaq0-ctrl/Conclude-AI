@@ -1,1 +1,59 @@
 @import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display), var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --m3-surface-shell: #F0F4F9;
+  --m3-surface-card: #FFFFFF;
+  --m3-surface-container: #F8FAFD;
+  --m3-border-hairline: #DDE3EA;
+  --m3-border-frame: #E1E7F0;
+  --m3-text-primary: #1F1F1F;
+  --m3-text-secondary: #444746;
+  --m3-text-muted: #5F6368;
+  --m3-primary: #0B57D0;
+  --m3-primary-hover: #0842A0;
+  --m3-tonal-active-bg: #D3E3FD;
+  --m3-tonal-active-text: #041E49;
+  --m3-fab-bg: #C2E7FF;
+  --m3-fab-hover: #B3DDF8;
+  --m3-fab-text: #001D35;
+}
+
+h1,
+h2,
+h3,
+h4,
+button,
+.font-display {
+  font-family: var(--font-display), var(--font-sans), sans-serif;
+}
+
+/* Thin, unobtrusive custom scrollbars for Windows Chrome / Edge & macOS */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #CBD5E1 transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: #CBD5E1;
+  border-radius: 9999px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: #94A3B8;
+}
+

@@ -171,31 +171,31 @@ export default function MemoryChat({
       : `Searching across ${analyzedMeetings.length} analyzed meetings in your workspace`;
 
   return (
-    <div className="flex flex-col h-[calc(100vh-3.5rem)] lg:h-screen bg-white">
+    <div className="flex flex-col h-[calc(100vh-3.5rem)] lg:h-[calc(100vh-1.25rem)] bg-white">
       {/* Scrollable Main Thread */}
       <div className="flex-1 overflow-y-auto">
         <div className="max-w-3xl mx-auto px-4 sm:px-8 pt-10 pb-8">
           {/* Centered Calm Header */}
-          <header className="text-center pb-8 border-b border-gray-100">
-            <div className="w-10 h-10 rounded-xl bg-[#F9FAFB] border border-gray-200 flex items-center justify-center text-[#2563EB] mx-auto mb-3">
+          <header className="text-center pb-8 border-b border-[#DDE3EA]">
+            <div className="w-11 h-11 rounded-2xl bg-[#F0F4F9] border border-[#DDE3EA] flex items-center justify-center text-[#4F46E5] mx-auto mb-3 shadow-2xs">
               <Sparkles className="w-5 h-5" />
             </div>
-            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#111827]">
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#1F1F1F] font-display">
               Ask Your Meeting Memory
             </h1>
-            <p className="mt-1.5 text-sm text-[#6B7280]">{meetingCountLabel}</p>
+            <p className="mt-1.5 text-sm text-[#5F6368]">{meetingCountLabel}</p>
           </header>
 
           {/* Notice if zero analyzed meetings exist */}
           {analyzedMeetings.length === 0 && messages.length === 0 && (
-            <div className="mt-6 p-4 rounded-xl bg-[#F9FAFB] border border-gray-200 text-center space-y-1">
-              <p className="text-xs font-semibold text-[#111827]">
+            <div className="mt-6 p-4 rounded-2xl bg-[#F8FAFD] border border-[#DDE3EA] text-center space-y-1">
+              <p className="text-xs font-semibold text-[#1F1F1F]">
                 No analyzed meetings indexed yet
               </p>
-              <p className="text-xs text-[#6B7280]">
+              <p className="text-xs text-[#5F6368]">
                 {meetings.length > 0
                   ? 'Select a saved recording in the sidebar and click "Analyze Meeting with Conclude AI" to make its transcript, slides, and decisions searchable.'
-                  : 'Click "+ New Meeting" to record or upload and analyze your first meeting.'}
+                  : 'Click "Start / Join Meeting" or "Upload Recording" to analyze your first meeting.'}
               </p>
             </div>
           )}
@@ -203,7 +203,7 @@ export default function MemoryChat({
           {/* Empty State with 3 Starter Prompts */}
           {messages.length === 0 && !isLoading && (
             <div className="py-10 space-y-5">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#6B7280] text-center">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#5F6368] text-center">
                 Try asking
               </p>
               <div className="grid grid-cols-1 gap-2.5 max-w-xl mx-auto">
@@ -212,12 +212,12 @@ export default function MemoryChat({
                     key={prompt}
                     type="button"
                     onClick={() => void sendQuestion(prompt)}
-                    className="group text-left px-4 py-3.5 rounded-xl bg-[#F9FAFB] hover:bg-white border border-gray-200 hover:border-gray-300 transition-all flex items-center justify-between gap-3 cursor-pointer"
+                    className="group text-left px-5 py-3.5 rounded-2xl bg-[#F0F4F9] hover:bg-[#E4ECF7] text-[#1F1F1F] transition-all flex items-center justify-between gap-3 cursor-pointer"
                   >
-                    <span className="text-sm text-[#374151] group-hover:text-[#111827] font-medium">
+                    <span className="text-sm text-[#1F1F1F] font-medium">
                       {prompt}
                     </span>
-                    <ArrowUpRight className="w-4 h-4 text-gray-400 group-hover:text-[#2563EB] shrink-0 transition-colors" />
+                    <ArrowUpRight className="w-4 h-4 text-[#5F6368] group-hover:text-[#0B57D0] shrink-0 transition-colors" />
                   </button>
                 ))}
               </div>
@@ -234,7 +234,7 @@ export default function MemoryChat({
                 if (turn.role === 'user') {
                   return (
                     <div key={turn.id} className="flex justify-end">
-                      <div className="max-w-[85%] sm:max-w-[75%] px-4 py-3 rounded-2xl bg-[#F3F4F6] text-[#111827] text-sm sm:text-base leading-relaxed">
+                      <div className="max-w-[85%] sm:max-w-[75%] px-5 py-3 rounded-3xl bg-[#F0F4F9] text-[#1F1F1F] text-sm sm:text-base leading-relaxed">
                         {turn.content}
                       </div>
                     </div>
@@ -244,22 +244,22 @@ export default function MemoryChat({
                 return (
                   <div key={turn.id} className="flex justify-start">
                     <div className="w-full space-y-3.5">
-                      <div className="flex items-center gap-2 text-xs font-semibold text-[#111827]">
-                        <span className="w-6 h-6 rounded-md bg-[#111827] text-white flex items-center justify-center">
+                      <div className="flex items-center gap-2.5 text-xs font-semibold text-[#1F1F1F]">
+                        <span className="w-7 h-7 rounded-full bg-gradient-to-br from-[#0B57D0] to-[#4F46E5] text-white flex items-center justify-center shadow-2xs">
                           <Sparkles className="w-3.5 h-3.5" />
                         </span>
-                        <span>Conclude Memory</span>
+                        <span className="font-display">Conclude Memory</span>
                       </div>
 
-                      <div className="pl-8 space-y-4">
-                        <div className="text-sm sm:text-base text-[#374151] leading-relaxed whitespace-pre-line">
+                      <div className="pl-9 space-y-4">
+                        <div className="text-sm sm:text-base text-[#1F1F1F] leading-relaxed whitespace-pre-line">
                           {turn.content}
                         </div>
 
-                        {/* Click-to-Verify Cross-Meeting Citations */}
+                        {/* Click-to-Verify Cross-Meeting M3 Citation Pills */}
                         {turn.citations && turn.citations.length > 0 && (
                           <div className="space-y-2 pt-1">
-                            <p className="text-[11px] font-semibold uppercase tracking-wider text-[#6B7280]">
+                            <p className="text-[11px] font-semibold uppercase tracking-wider text-[#5F6368]">
                               Verified Sources (Click to Jump)
                             </p>
                             <div className="flex flex-wrap gap-2">
@@ -277,16 +277,16 @@ export default function MemoryChat({
                                   aria-label={`Verify source in ${cit.meetingTitle} at ${formatTimestamp(
                                     cit.timestampSec
                                   )}`}
-                                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-[#F9FAFB] hover:bg-blue-50 text-[#111827] hover:text-[#2563EB] border border-gray-200 hover:border-blue-200 transition-colors cursor-pointer"
+                                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#F0F4F9] hover:bg-[#D3E3FD] text-[#0B57D0] transition-colors cursor-pointer"
                                 >
-                                  <FileText className="w-3.5 h-3.5 text-gray-400 shrink-0" />
-                                  <span className="truncate max-w-[200px]">
+                                  <FileText className="w-3.5 h-3.5 text-[#0B57D0] shrink-0" />
+                                  <span className="truncate max-w-[200px] text-[#041E49]">
                                     {cit.meetingTitle}
                                   </span>
-                                  <span aria-hidden="true" className="text-gray-300">
+                                  <span aria-hidden="true" className="text-[#5F6368]">
                                     •
                                   </span>
-                                  <span className="font-mono font-semibold text-[#2563EB] tabular-nums whitespace-nowrap">
+                                  <span className="font-mono font-semibold text-[#0B57D0] tabular-nums whitespace-nowrap">
                                     ▶ {formatTimestamp(cit.timestampSec)}
                                   </span>
                                 </button>
@@ -305,9 +305,9 @@ export default function MemoryChat({
                 <div
                   role="status"
                   aria-live="polite"
-                  className="flex items-center gap-2.5 pl-8 text-xs font-medium text-[#6B7280]"
+                  className="flex items-center gap-2.5 pl-9 text-xs font-medium text-[#5F6368]"
                 >
-                  <Loader2 className="w-4 h-4 animate-spin text-[#2563EB]" />
+                  <Loader2 className="w-4 h-4 animate-spin text-[#0B57D0]" />
                   <span>Searching meeting memory...</span>
                 </div>
               )}
@@ -318,9 +318,9 @@ export default function MemoryChat({
           {error && (
             <div
               role="alert"
-              className="mt-4 p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 flex items-start gap-2 text-xs"
+              className="mt-4 p-4 rounded-2xl bg-[#FCE8E6]/70 border border-[#F5C2C0] text-[#B3261E] flex items-start gap-2 text-xs"
             >
-              <ShieldAlert className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
+              <ShieldAlert className="w-4 h-4 text-[#B3261E] shrink-0 mt-0.5" />
               <span>{error}</span>
             </div>
           )}
@@ -329,10 +329,13 @@ export default function MemoryChat({
         </div>
       </div>
 
-      {/* Bottom Sticky Input Bar */}
-      <div className="sticky bottom-0 bg-white/95 backdrop-blur-xs border-t border-gray-200">
+      {/* Bottom Floating Pill Search Bar */}
+      <div className="sticky bottom-0 bg-white/95 backdrop-blur-md border-t border-[#DDE3EA]/70">
         <div className="max-w-3xl mx-auto px-4 sm:px-8 py-4 space-y-2">
-          <form onSubmit={handleSubmit} className="flex items-center gap-2">
+          <form
+            onSubmit={handleSubmit}
+            className="flex items-center gap-2 rounded-full bg-[#F0F4F9] focus-within:bg-white focus-within:ring-2 focus-within:ring-[#D3E3FD] border border-[#DDE3EA] pl-5 pr-1.5 py-1.5 transition-all"
+          >
             <input
               ref={inputRef}
               type="text"
@@ -341,13 +344,13 @@ export default function MemoryChat({
               disabled={isLoading}
               placeholder="Ask anything about past decisions, owners, slides, or conflicts..."
               aria-label="Ask your meeting memory"
-              className="flex-1 bg-[#F9FAFB] border border-gray-200 focus:border-[#111827] focus:bg-white focus:outline-hidden rounded-xl px-4 py-2.5 text-sm text-[#111827] placeholder:text-gray-400 transition-colors"
+              className="flex-1 bg-transparent focus:outline-hidden text-sm text-[#1F1F1F] placeholder:text-[#5F6368]"
             />
             <button
               type="submit"
               disabled={isLoading || !input.trim()}
               aria-label="Send question"
-              className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold bg-[#111827] hover:bg-gray-800 disabled:opacity-40 text-white transition-colors cursor-pointer shrink-0"
+              className="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-full text-xs font-semibold bg-[#0B57D0] hover:bg-[#0842A0] disabled:opacity-40 text-white transition-colors cursor-pointer shrink-0"
             >
               {isLoading ? (
                 <Loader2 className="w-4 h-4 animate-spin" />
@@ -358,7 +361,7 @@ export default function MemoryChat({
             </button>
           </form>
 
-          <div className="flex items-center justify-between text-[11px] text-[#6B7280] px-1">
+          <div className="flex items-center justify-between text-[11px] text-[#5F6368] px-2">
             <span>
               Answers are grounded strictly in your analyzed meetings with click-to-verify timestamps.
             </span>
@@ -367,7 +370,7 @@ export default function MemoryChat({
                 type="button"
                 disabled={isLoading}
                 onClick={handleClearChat}
-                className="inline-flex items-center gap-1 text-[#6B7280] hover:text-red-600 transition-colors cursor-pointer whitespace-nowrap"
+                className="inline-flex items-center gap-1 text-[#5F6368] hover:text-[#B3261E] transition-colors cursor-pointer whitespace-nowrap"
               >
                 <Trash2 className="w-3 h-3" />
                 Clear Chat

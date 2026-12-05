@@ -366,10 +366,10 @@ export default function MeetingLobby({
   return (
     <section className="max-w-5xl mx-auto px-4 sm:px-8 py-10 lg:py-14">
       <div className="mb-8">
-        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#111827]">
+        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#1F1F1F] font-display">
           Start or Join a Live Meeting
         </h1>
-        <p className="mt-1.5 text-sm text-[#6B7280]">
+        <p className="mt-1.5 text-sm text-[#444746]">
           Check your audio and video setup, share your room link, and auto-record your
           session locally for on-demand Conclude AI analysis.
         </p>
@@ -378,7 +378,7 @@ export default function MeetingLobby({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* LEFT COLUMN: Device Preview Card */}
         <div className="lg:col-span-7 space-y-4">
-          <div className="relative aspect-video w-full rounded-2xl bg-slate-100 border border-slate-200 overflow-hidden flex flex-col items-center justify-center shadow-2xs">
+          <div className="relative aspect-video w-full rounded-3xl bg-[#F0F4F9] border border-[#DDE3EA] overflow-hidden flex flex-col items-center justify-center shadow-[0_1px_3px_rgba(0,0,0,0.03)]">
             {camEnabled ? (
               <video
                 ref={previewVideoRef}
@@ -389,19 +389,19 @@ export default function MeetingLobby({
               />
             ) : (
               <div className="flex flex-col items-center justify-center px-6 text-center space-y-3">
-                <div className="w-20 h-20 rounded-full bg-white border border-slate-200 shadow-2xs flex items-center justify-center text-xl font-bold text-[#111827]">
+                <div className="w-20 h-20 rounded-full bg-white border border-[#DDE3EA] shadow-xs flex items-center justify-center text-xl font-bold text-[#041E49] font-display">
                   {initials}
                 </div>
-                <p className="text-sm font-semibold text-[#111827]">
+                <p className="text-sm font-semibold text-[#1F1F1F]">
                   {effectiveDisplayName}
                 </p>
                 <span
                   data-testid="lobby-device-status"
-                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-white/90 text-[#374151] border border-slate-200 shadow-2xs"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-medium bg-white/95 text-[#444746] border border-[#DDE3EA] shadow-2xs"
                 >
                   <span
                     className={`w-2 h-2 rounded-full ${
-                      micEnabled ? 'bg-emerald-500' : 'bg-slate-400'
+                      micEnabled ? 'bg-[#137333]' : 'bg-[#5F6368]'
                     }`}
                   />
                   {deviceNotice}
@@ -411,13 +411,13 @@ export default function MeetingLobby({
 
             {/* Top-left participant badge when camera is on */}
             {camEnabled && (
-              <div className="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-white/90 backdrop-blur-xs border border-slate-200 text-xs font-medium text-[#111827]">
+              <div className="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/85 backdrop-blur-md border border-[#DDE3EA] text-xs font-medium text-[#1F1F1F] shadow-sm">
                 {effectiveDisplayName}
               </div>
             )}
 
-            {/* Bottom Circular Toggle Buttons */}
-            <div className="absolute bottom-4 inset-x-0 flex items-center justify-center gap-3">
+            {/* Bottom Circular M3 Toggle Buttons */}
+            <div className="absolute bottom-4 inset-x-0 flex items-center justify-center gap-3.5">
               <button
                 type="button"
                 onClick={() => void handleToggleMic()}
@@ -429,16 +429,16 @@ export default function MeetingLobby({
                       : 'Turn on microphone'
                     : 'No microphone hardware detected'
                 }
-                className={`w-11 h-11 rounded-full flex items-center justify-center border transition-all cursor-pointer shadow-xs ${
+                className={`w-12 h-12 rounded-full flex items-center justify-center border transition-all cursor-pointer ${
                   micEnabled
-                    ? 'bg-white hover:bg-gray-50 text-[#111827] border-slate-200'
-                    : 'bg-red-600 hover:bg-red-700 text-white border-red-600'
+                    ? 'bg-white hover:bg-[#F8FAFD] text-[#1F1F1F] border-[#DDE3EA] shadow-sm'
+                    : 'bg-[#FCE8E6] hover:bg-[#F9D2CE] text-[#B3261E] border-[#F5C2C0] shadow-xs'
                 }`}
               >
                 {micEnabled ? (
-                  <Mic className="w-4 h-4" />
+                  <Mic className="w-5 h-5" />
                 ) : (
-                  <MicOff className="w-4 h-4" />
+                  <MicOff className="w-5 h-5" />
                 )}
               </button>
 
@@ -453,22 +453,22 @@ export default function MeetingLobby({
                       : 'Turn on camera'
                     : 'No camera hardware detected'
                 }
-                className={`w-11 h-11 rounded-full flex items-center justify-center border transition-all cursor-pointer shadow-xs ${
+                className={`w-12 h-12 rounded-full flex items-center justify-center border transition-all cursor-pointer ${
                   camEnabled
-                    ? 'bg-white hover:bg-gray-50 text-[#111827] border-slate-200'
-                    : 'bg-red-600 hover:bg-red-700 text-white border-red-600'
+                    ? 'bg-white hover:bg-[#F8FAFD] text-[#1F1F1F] border-[#DDE3EA] shadow-sm'
+                    : 'bg-[#FCE8E6] hover:bg-[#F9D2CE] text-[#B3261E] border-[#F5C2C0] shadow-xs'
                 }`}
               >
                 {camEnabled ? (
-                  <Video className="w-4 h-4" />
+                  <Video className="w-5 h-5" />
                 ) : (
-                  <VideoOff className="w-4 h-4" />
+                  <VideoOff className="w-5 h-5" />
                 )}
               </button>
             </div>
           </div>
 
-          <div className="flex items-center justify-between text-xs text-[#6B7280] px-1">
+          <div className="flex items-center justify-between text-xs text-[#5F6368] px-1">
             <span>
               {micEnabled ? 'Microphone On' : 'Microphone Muted'} ·{' '}
               {camEnabled ? 'Camera On' : 'Camera Off'}
@@ -478,22 +478,22 @@ export default function MeetingLobby({
         </div>
 
         {/* RIGHT COLUMN: Room Setup Form */}
-        <div className="lg:col-span-5 bg-white border border-gray-200 rounded-2xl p-6 shadow-2xs space-y-5">
-          {/* Segmented Toggle: Create New Meeting | Join with Code */}
+        <div className="lg:col-span-5 bg-white border border-[#E1E7F0] rounded-3xl p-6 sm:p-7 shadow-[0_1px_3px_rgba(0,0,0,0.03)] space-y-5">
+          {/* Pill-Shaped Segmented Toggle: Create New Meeting | Join with Code */}
           <div
             role="tablist"
             aria-label="Meeting lobby mode"
-            className="grid grid-cols-2 p-1 bg-[#F9FAFB] border border-gray-200 rounded-xl"
+            className="grid grid-cols-2 p-1 bg-[#F0F4F9] rounded-full"
           >
             <button
               type="button"
               role="tab"
               aria-selected={lobbyMode === 'create'}
               onClick={() => setLobbyMode('create')}
-              className={`py-2 px-3 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+              className={`py-2 px-3 rounded-full text-xs font-semibold transition-all cursor-pointer ${
                 lobbyMode === 'create'
-                  ? 'bg-white text-[#111827] shadow-2xs border border-gray-200/80'
-                  : 'text-[#6B7280] hover:text-[#111827]'
+                  ? 'bg-white text-[#041E49] shadow-xs'
+                  : 'text-[#444746] hover:text-[#1F1F1F]'
               }`}
             >
               Create New Meeting
@@ -503,10 +503,10 @@ export default function MeetingLobby({
               role="tab"
               aria-selected={lobbyMode === 'join'}
               onClick={() => setLobbyMode('join')}
-              className={`py-2 px-3 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+              className={`py-2 px-3 rounded-full text-xs font-semibold transition-all cursor-pointer ${
                 lobbyMode === 'join'
-                  ? 'bg-white text-[#111827] shadow-2xs border border-gray-200/80'
-                  : 'text-[#6B7280] hover:text-[#111827]'
+                  ? 'bg-white text-[#041E49] shadow-xs'
+                  : 'text-[#444746] hover:text-[#1F1F1F]'
               }`}
             >
               Join with Code
@@ -518,7 +518,7 @@ export default function MeetingLobby({
             <div>
               <label
                 htmlFor="lobby-meeting-title"
-                className="block text-xs font-medium text-[#374151] mb-1.5"
+                className="block text-xs font-medium text-[#444746] mb-1.5"
               >
                 Meeting Title
               </label>
@@ -528,7 +528,7 @@ export default function MeetingLobby({
                 value={meetingTitle}
                 onChange={(e) => setMeetingTitle(e.target.value)}
                 placeholder="Weekly Product Sync"
-                className="w-full bg-[#F9FAFB] border border-gray-200 focus:border-[#111827] focus:bg-white focus:outline-hidden rounded-xl px-3.5 py-2.5 text-sm text-[#111827] placeholder:text-gray-400 transition-colors"
+                className="w-full rounded-xl bg-[#F8FAFD] border border-[#DDE3EA] focus:border-[#0B57D0] focus:bg-white focus:ring-2 focus:ring-[#D3E3FD] focus:outline-hidden px-3.5 py-2.5 text-sm text-[#1F1F1F] placeholder:text-[#5F6368] transition-all"
               />
             </div>
 
@@ -536,7 +536,7 @@ export default function MeetingLobby({
             <div>
               <label
                 htmlFor="lobby-participant-name"
-                className="block text-xs font-medium text-[#374151] mb-1.5"
+                className="block text-xs font-medium text-[#444746] mb-1.5"
               >
                 Your Name
               </label>
@@ -546,11 +546,11 @@ export default function MeetingLobby({
                 value={participantName}
                 onChange={(e) => handleParticipantNameChange(e.target.value)}
                 placeholder="Enter your name (e.g., Ali Khan)"
-                className="w-full bg-[#F9FAFB] border border-gray-200 focus:border-[#111827] focus:bg-white focus:outline-hidden rounded-xl px-3.5 py-2.5 text-sm text-[#111827] placeholder:text-gray-400 transition-colors"
+                className="w-full rounded-xl bg-[#F8FAFD] border border-[#DDE3EA] focus:border-[#0B57D0] focus:bg-white focus:ring-2 focus:ring-[#D3E3FD] focus:outline-hidden px-3.5 py-2.5 text-sm text-[#1F1F1F] placeholder:text-[#5F6368] transition-all"
               />
               {!participantName.trim() && (
-                <p className="mt-1 text-[11px] text-[#6B7280]">
-                  Joining as <span className="font-semibold text-[#111827]">{defaultDisplayName}</span> unless you enter a custom name.
+                <p className="mt-1 text-[11px] text-[#5F6368]">
+                  Joining as <span className="font-semibold text-[#1F1F1F]">{defaultDisplayName}</span> unless you enter a custom name.
                 </p>
               )}
             </div>
@@ -559,14 +559,14 @@ export default function MeetingLobby({
             {lobbyMode === 'create' ? (
               <div>
                 <div className="flex items-center justify-between mb-1.5">
-                  <label className="block text-xs font-medium text-[#374151]">
+                  <label className="block text-xs font-medium text-[#444746]">
                     Room Code &amp; Invite Link
                   </label>
                   <button
                     type="button"
                     onClick={() => setGeneratedCode(generateRoomCode())}
                     title="Generate new room code"
-                    className="inline-flex items-center gap-1 text-[11px] text-[#6B7280] hover:text-[#111827] cursor-pointer"
+                    className="inline-flex items-center gap-1 text-[11px] text-[#5F6368] hover:text-[#0B57D0] cursor-pointer transition-colors"
                   >
                     <RefreshCw className="w-3 h-3" />
                     New code
@@ -575,17 +575,17 @@ export default function MeetingLobby({
                 <div className="flex items-center gap-2">
                   <div
                     data-testid="lobby-room-code"
-                    className="flex-1 bg-[#F9FAFB] border border-gray-200 rounded-xl px-3.5 py-2.5 text-xs font-mono font-semibold text-[#111827] select-all"
+                    className="flex-1 bg-[#F8FAFD] border border-[#DDE3EA] rounded-xl px-3.5 py-2.5 text-xs font-mono font-semibold text-[#1F1F1F] select-all"
                   >
                     {generatedCode}
                   </div>
                   <button
                     type="button"
                     onClick={() => void handleCopyInviteLink()}
-                    className={`inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-semibold border transition-colors cursor-pointer shrink-0 ${
+                    className={`inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-xs font-semibold border transition-colors cursor-pointer shrink-0 ${
                       copiedInvite
-                        ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                        : 'bg-white hover:bg-gray-50 text-[#111827] border-gray-200'
+                        ? 'bg-[#E6F4EA] text-[#137333] border-[#CEEAD6]'
+                        : 'bg-[#F0F4F9] hover:bg-[#D3E3FD] text-[#041E49] border-[#DDE3EA]'
                     }`}
                   >
                     {copiedInvite ? (
@@ -606,7 +606,7 @@ export default function MeetingLobby({
               <div>
                 <label
                   htmlFor="lobby-join-code"
-                  className="block text-xs font-medium text-[#374151] mb-1.5"
+                  className="block text-xs font-medium text-[#444746] mb-1.5"
                 >
                   Enter Room Code
                 </label>
@@ -616,19 +616,19 @@ export default function MeetingLobby({
                   value={joinCodeInput}
                   onChange={(e) => setJoinCodeInput(e.target.value)}
                   placeholder="e.g., cnd-492-xkp"
-                  className="w-full bg-[#F9FAFB] border border-gray-200 focus:border-[#111827] focus:bg-white focus:outline-hidden rounded-xl px-3.5 py-2.5 text-sm font-mono text-[#111827] placeholder:text-gray-400 transition-colors"
+                  className="w-full rounded-xl bg-[#F8FAFD] border border-[#DDE3EA] focus:border-[#0B57D0] focus:bg-white focus:ring-2 focus:ring-[#D3E3FD] focus:outline-hidden px-3.5 py-2.5 text-sm font-mono text-[#1F1F1F] placeholder:text-[#5F6368] transition-all"
                 />
               </div>
             )}
 
             {/* Auto-Record Toggle Switch */}
-            <div className="p-3.5 rounded-xl bg-[#F9FAFB] border border-gray-200 space-y-1.5">
+            <div className="p-3.5 rounded-2xl bg-[#F8FAFD] border border-[#DDE3EA] space-y-1.5">
               <div className="flex items-center justify-between gap-3">
                 <label
                   htmlFor="lobby-auto-record"
-                  className="inline-flex items-center gap-2 text-xs font-semibold text-[#111827] cursor-pointer"
+                  className="inline-flex items-center gap-2 text-xs font-semibold text-[#1F1F1F] cursor-pointer"
                 >
-                  <Radio className="w-3.5 h-3.5 text-[#2563EB]" />
+                  <Radio className="w-3.5 h-3.5 text-[#0B57D0]" />
                   Auto-record meeting
                 </label>
                 <input
@@ -636,26 +636,26 @@ export default function MeetingLobby({
                   type="checkbox"
                   checked={autoRecord}
                   onChange={(e) => setAutoRecord(e.target.checked)}
-                  className="w-4 h-4 rounded border-gray-300 text-[#2563EB] focus:ring-[#2563EB] cursor-pointer"
+                  className="w-4 h-4 rounded border-[#DDE3EA] accent-[#0B57D0] cursor-pointer"
                 />
               </div>
-              <p className="text-[11px] text-[#6B7280] leading-relaxed">
+              <p className="text-[11px] text-[#5F6368] leading-relaxed">
                 Recording saves locally when the meeting ends. You choose when to
                 analyze with AI.
               </p>
             </div>
 
-            {/* Primary CTA Button */}
+            {/* Primary Pill CTA Button */}
             <button
               type="submit"
-              className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-[#111827] hover:bg-gray-800 text-white shadow-xs transition-colors cursor-pointer"
+              className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-sm font-semibold bg-[#0B57D0] hover:bg-[#0842A0] text-white shadow-sm hover:shadow transition-all cursor-pointer"
             >
               <span>Join Meeting Now</span>
               <ArrowRight className="w-4 h-4" />
             </button>
 
-            <div className="flex items-center justify-center gap-1.5 text-[11px] text-[#6B7280] pt-1">
-              <Sparkles className="w-3.5 h-3.5 text-[#2563EB]" />
+            <div className="flex items-center justify-center gap-1.5 text-[11px] text-[#5F6368] pt-1">
+              <Sparkles className="w-3.5 h-3.5 text-[#4F46E5]" />
               <span>Powered by Conclude AI On-Demand Multimodal Intelligence</span>
             </div>
           </form>

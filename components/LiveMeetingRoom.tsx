@@ -94,7 +94,7 @@ function RemoteVideoTile({
   return (
     <div
       data-testid={`remote-participant-tile-${participant.peerId || participant.id}`}
-      className={`relative rounded-2xl bg-white border border-slate-200 shadow-2xs overflow-hidden flex flex-col items-center justify-center ${
+      className={`relative rounded-3xl bg-white border border-[#E1E7F0] shadow-[0_1px_3px_rgba(0,0,0,0.03)] overflow-hidden flex flex-col items-center justify-center ${
         compact ? 'aspect-video w-full' : 'w-full h-full min-h-[220px]'
       }`}
     >
@@ -119,19 +119,19 @@ function RemoteVideoTile({
           <div
             className={`${
               compact ? 'w-12 h-12 text-sm' : 'w-20 h-20 text-xl'
-            } rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center font-bold text-[#111827] shadow-2xs`}
+            } rounded-full bg-[#F0F4F9] border border-[#DDE3EA] flex items-center justify-center font-bold text-[#041E49] font-display shadow-2xs`}
           >
             {getParticipantInitials(participant.name)}
           </div>
           {!compact && (
             <div className="text-center">
-              <p className="text-xs font-semibold text-[#111827]">
+              <p className="text-xs font-semibold text-[#1F1F1F]">
                 {participant.name}
               </p>
-              <p className="text-[11px] text-[#6B7280] mt-0.5 inline-flex items-center gap-1.5">
+              <p className="text-[11px] text-[#5F6368] mt-0.5 inline-flex items-center gap-1.5">
                 <span
                   className={`w-1.5 h-1.5 rounded-full ${
-                    isConnected ? 'bg-emerald-500' : 'bg-amber-400 animate-pulse'
+                    isConnected ? 'bg-[#137333]' : 'bg-[#B06000] animate-pulse'
                   }`}
                 />
                 <span>
@@ -148,10 +148,10 @@ function RemoteVideoTile({
       )}
 
       <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between pointer-events-none">
-        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white/90 backdrop-blur-xs border border-slate-200 text-xs font-medium text-[#111827] truncate max-w-[190px]">
+        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full backdrop-blur-md bg-white/85 border border-[#E1E7F0] text-xs font-medium text-[#1F1F1F] shadow-sm truncate max-w-[190px]">
           <span
             className={`w-1.5 h-1.5 rounded-full shrink-0 ${
-              isConnected ? 'bg-emerald-500' : 'bg-amber-400'
+              isConnected ? 'bg-[#137333]' : 'bg-[#B06000]'
             }`}
           />
           <span className="truncate">{participant.name}</span>
@@ -159,14 +159,14 @@ function RemoteVideoTile({
         {isMuted ? (
           <span
             title="Microphone muted"
-            className="w-7 h-7 rounded-full bg-red-50 border border-red-200 text-red-600 flex items-center justify-center"
+            className="w-7 h-7 rounded-full bg-[#FCE8E6] border border-[#F5C2C0] text-[#B3261E] flex items-center justify-center shadow-2xs"
           >
             <MicOff className="w-3.5 h-3.5" />
           </span>
         ) : (
           <span
             title="Microphone active"
-            className="w-7 h-7 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center"
+            className="w-7 h-7 rounded-full bg-[#E6F4EA] border border-[#CEEAD6] text-[#137333] flex items-center justify-center shadow-2xs"
           >
             <Mic className="w-3.5 h-3.5" />
           </span>
@@ -204,7 +204,7 @@ function RemoteScreenShareStage({
   return (
     <div
       data-testid="remote-screen-share-stage"
-      className="lg:col-span-9 h-full rounded-2xl bg-slate-900 border border-slate-200 overflow-hidden relative flex items-center justify-center"
+      className="lg:col-span-9 h-full rounded-3xl bg-slate-900 border border-[#E1E7F0] overflow-hidden relative flex items-center justify-center shadow-sm"
     >
       <video
         ref={screenVideoRef}
@@ -218,13 +218,13 @@ function RemoteScreenShareStage({
 
       {!hasStreamVideo && (
         <div className="text-center space-y-2 px-6">
-          <MonitorUp className="w-10 h-10 text-blue-400 mx-auto" />
+          <MonitorUp className="w-10 h-10 text-[#C2E7FF] mx-auto" />
           <p className="text-sm font-semibold text-white">
             {presenter.name} is presenting slides
           </p>
         </div>
       )}
-      <div className="absolute top-3 left-3 px-3 py-1 rounded-md bg-white/90 backdrop-blur-xs border border-slate-200 text-xs font-semibold text-[#111827]">
+      <div className="absolute top-3.5 left-3.5 px-3.5 py-1.5 rounded-full backdrop-blur-md bg-white/85 border border-[#E1E7F0] text-xs font-medium text-[#1F1F1F] shadow-sm">
         {presenter.name} is presenting their screen
       </div>
     </div>
@@ -653,7 +653,7 @@ export default function LiveMeetingRoom({
   const renderLocalTile = (compact = false) => (
     <div
       data-testid="local-participant-tile"
-      className={`relative rounded-2xl bg-white border border-slate-200 shadow-2xs overflow-hidden flex flex-col items-center justify-center ${
+      className={`relative rounded-3xl bg-white border border-[#E1E7F0] shadow-[0_1px_3px_rgba(0,0,0,0.03)] overflow-hidden flex flex-col items-center justify-center ${
         compact ? 'aspect-video w-full' : 'w-full h-full min-h-[240px]'
       }`}
     >
@@ -674,16 +674,16 @@ export default function LiveMeetingRoom({
           <div
             className={`${
               compact ? 'w-12 h-12 text-sm' : 'w-24 h-24 text-2xl'
-            } rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center font-bold text-[#111827] shadow-2xs`}
+            } rounded-full bg-[#F0F4F9] border border-[#DDE3EA] flex items-center justify-center font-bold text-[#041E49] font-display shadow-2xs`}
           >
             {localInitials}
           </div>
           {!compact && (
             <div className="text-center">
-              <p className="text-sm font-semibold text-[#111827]">
+              <p className="text-sm font-semibold text-[#1F1F1F]">
                 {session.participantName} (You)
               </p>
-              <p className="text-xs text-[#6B7280] mt-0.5">
+              <p className="text-xs text-[#5F6368] mt-0.5">
                 {micOn ? 'Microphone active' : 'Microphone muted'}
               </p>
             </div>
@@ -693,20 +693,20 @@ export default function LiveMeetingRoom({
 
       {/* Bottom Name & Mic Badge */}
       <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between pointer-events-none">
-        <span className="px-2.5 py-1 rounded-md bg-white/90 backdrop-blur-xs border border-slate-200 text-xs font-medium text-[#111827] truncate max-w-[200px]">
+        <span className="px-3 py-1 rounded-full backdrop-blur-md bg-white/85 border border-[#E1E7F0] text-xs font-medium text-[#1F1F1F] shadow-sm truncate max-w-[200px]">
           {session.participantName} (You)
         </span>
         {!micOn ? (
           <span
             title="Microphone muted"
-            className="w-7 h-7 rounded-full bg-red-50 border border-red-200 text-red-600 flex items-center justify-center"
+            className="w-7 h-7 rounded-full bg-[#FCE8E6] border border-[#F5C2C0] text-[#B3261E] flex items-center justify-center shadow-2xs"
           >
             <MicOff className="w-3.5 h-3.5" />
           </span>
         ) : (
           <span
             title="Microphone active"
-            className="w-7 h-7 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center"
+            className="w-7 h-7 rounded-full bg-[#E6F4EA] border border-[#CEEAD6] text-[#137333] flex items-center justify-center shadow-2xs"
           >
             <Mic className="w-3.5 h-3.5" />
           </span>
@@ -716,60 +716,62 @@ export default function LiveMeetingRoom({
   );
 
   return (
-    <div className="h-screen w-full bg-slate-50 text-[#111827] flex flex-col overflow-hidden select-none">
-      {/* TOP HEADER BAR */}
-      <header className="h-14 px-4 sm:px-6 bg-white border-b border-slate-200 flex items-center justify-between gap-4 shrink-0">
-        {/* Left: Meeting Title + Clickable Room Code Pill */}
-        <div className="flex items-center gap-3 min-w-0">
-          <h1 className="text-sm sm:text-base font-bold text-[#111827] truncate">
-            {session.meetingTitle}
-          </h1>
+    <div className="h-screen w-full bg-[#F8FAFD] text-[#1F1F1F] flex flex-col overflow-hidden select-none">
+      {/* TOP HEADER BAR WITH FLOATING PILLS */}
+      <header className="h-16 px-4 sm:px-6 flex items-center justify-between gap-4 shrink-0">
+        {/* Left: Meeting Title Pill + Clickable Room Code Pill */}
+        <div className="flex items-center gap-2.5 min-w-0">
+          <div className="px-4 py-1.5 rounded-full bg-white border border-[#E1E7F0] shadow-2xs min-w-0">
+            <h1 className="text-xs sm:text-sm font-semibold text-[#1F1F1F] truncate font-display">
+              {session.meetingTitle}
+            </h1>
+          </div>
           <button
             type="button"
             onClick={() => void handleCopyRoomInvite()}
             title="Click to copy meeting invite link"
-            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-mono font-medium border transition-colors cursor-pointer shrink-0 ${
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-mono font-medium border shadow-2xs transition-colors cursor-pointer shrink-0 ${
               copiedCode
-                ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                : 'bg-slate-100 hover:bg-slate-200/70 text-[#374151] border-slate-200'
+                ? 'bg-[#E6F4EA] text-[#137333] border-[#CEEAD6]'
+                : 'bg-white hover:bg-[#F0F4F9] text-[#444746] border-[#E1E7F0]'
             }`}
           >
             <span>{session.roomCode}</span>
             {copiedCode ? (
               <>
-                <Check className="w-3 h-3 text-emerald-600" />
+                <Check className="w-3 h-3 text-[#137333]" />
                 <span className="font-sans font-semibold">Copied!</span>
               </>
             ) : (
-              <Copy className="w-3 h-3 text-gray-400" />
+              <Copy className="w-3 h-3 text-[#5F6368]" />
             )}
           </button>
         </div>
 
-        {/* Right: Live Recording Status Badge + Participant Count */}
+        {/* Right: Live Recording Status Pill + Participant Count Pill */}
         <div className="flex items-center gap-2.5 shrink-0">
           {isRecording ? (
             isPaused ? (
               <span
                 data-testid="recording-status-badge"
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-semibold bg-amber-50 text-amber-700 border border-amber-200 tabular-nums"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold bg-[#FEF7E0] text-[#B06000] border border-[#F3DFB2] shadow-2xs tabular-nums"
               >
-                <span className="w-2 h-2 rounded-full bg-amber-500" />
+                <span className="w-2 h-2 rounded-full bg-[#B06000]" />
                 Paused · {formatTimestamp(elapsedSec)}
               </span>
             ) : (
               <span
                 data-testid="recording-status-badge"
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-semibold bg-red-50 text-red-700 border border-red-200 tabular-nums"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold bg-[#FCE8E6] text-[#B3261E] border border-[#F5C2C0] shadow-2xs tabular-nums"
               >
-                <span className="w-2 h-2 rounded-full bg-red-600 animate-pulse" />
+                <span className="w-2 h-2 rounded-full bg-[#DC2626] animate-pulse" />
                 ● REC {formatTimestamp(elapsedSec)}
               </span>
             )
           ) : (
             <span
               data-testid="recording-status-badge"
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-slate-100 text-[#6B7280] border border-slate-200"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium bg-white text-[#5F6368] border border-[#E1E7F0] shadow-2xs"
             >
               Not Recording
             </span>
@@ -785,9 +787,9 @@ export default function LiveMeetingRoom({
               );
             }}
             aria-label="Toggle participants list"
-            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200/70 text-[#374151] border border-slate-200 transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white hover:bg-[#F0F4F9] text-[#1F1F1F] border border-[#E1E7F0] shadow-2xs transition-colors cursor-pointer"
           >
-            <Users className="w-3.5 h-3.5 text-[#2563EB]" />
+            <Users className="w-3.5 h-3.5 text-[#0B57D0]" />
             <span>{totalParticipantsCount}</span>
           </button>
         </div>
@@ -797,17 +799,17 @@ export default function LiveMeetingRoom({
       {infoBanner && (
         <div
           role="status"
-          className="mx-auto mt-3 max-w-2xl px-4 py-2.5 rounded-xl bg-white border border-slate-200 shadow-sm flex items-center justify-between gap-3 text-xs text-[#374151]"
+          className="mx-auto mt-1 max-w-2xl px-4 py-2.5 rounded-full bg-white border border-[#E1E7F0] shadow-sm flex items-center justify-between gap-3 text-xs text-[#444746]"
         >
           <div className="flex items-center gap-2">
-            <Info className="w-4 h-4 text-[#2563EB] shrink-0" />
+            <Info className="w-4 h-4 text-[#0B57D0] shrink-0" />
             <span>{infoBanner}</span>
           </div>
           <button
             type="button"
             onClick={() => setInfoBanner(null)}
             aria-label="Dismiss notice"
-            className="p-1 text-gray-400 hover:text-gray-700 rounded cursor-pointer"
+            className="p-1 text-[#5F6368] hover:text-[#1F1F1F] rounded-full cursor-pointer"
           >
             <X className="w-3.5 h-3.5" />
           </button>
@@ -815,13 +817,13 @@ export default function LiveMeetingRoom({
       )}
 
       {/* MAIN STAGE AREA + COLLAPSIBLE RIGHT DRAWER */}
-      <div className="flex-1 min-h-0 flex overflow-hidden p-4 sm:p-6 gap-4">
+      <div className="flex-1 min-h-0 flex overflow-hidden px-4 sm:px-6 pb-3 pt-1 gap-4">
         {/* Main Stage */}
         <div className="flex-1 min-w-0 h-full flex flex-col">
           {isScreenSharing && screenStream ? (
             /* LOCAL PRESENTATION / SCREEN SHARE VIEW */
             <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-4">
-              <div className="lg:col-span-9 h-full rounded-2xl bg-slate-900 border border-slate-200 overflow-hidden relative flex items-center justify-center">
+              <div className="lg:col-span-9 h-full rounded-3xl bg-slate-900 border border-[#E1E7F0] overflow-hidden relative flex items-center justify-center shadow-sm">
                 <video
                   ref={screenVideoRef}
                   autoPlay
@@ -829,7 +831,7 @@ export default function LiveMeetingRoom({
                   muted
                   className="w-full h-full object-contain"
                 />
-                <div className="absolute top-3 left-3 px-3 py-1 rounded-md bg-white/90 backdrop-blur-xs border border-slate-200 text-xs font-semibold text-[#111827]">
+                <div className="absolute top-3.5 left-3.5 px-3.5 py-1.5 rounded-full backdrop-blur-md bg-white/85 border border-[#E1E7F0] text-xs font-medium text-[#1F1F1F] shadow-sm">
                   You are presenting your screen
                 </div>
               </div>
@@ -889,27 +891,27 @@ export default function LiveMeetingRoom({
         {isDrawerOpen && (
           <aside
             aria-label="Meeting sidebar drawer"
-            className="w-80 sm:w-88 h-full bg-white border border-slate-200 rounded-2xl shadow-sm flex flex-col overflow-hidden shrink-0"
+            className="w-80 sm:w-88 h-full bg-white border border-[#E1E7F0] rounded-3xl shadow-sm flex flex-col overflow-hidden shrink-0"
           >
             {/* 2-Tab Switcher Header */}
-            <div className="p-3 border-b border-slate-200 flex items-center justify-between gap-2 bg-[#F9FAFB]">
-              <div className="grid grid-cols-2 gap-1 p-1 bg-white border border-slate-200 rounded-xl flex-1">
+            <div className="p-3.5 border-b border-[#DDE3EA] flex items-center justify-between gap-2 bg-white">
+              <div className="grid grid-cols-2 gap-1 p-1 bg-[#F0F4F9] rounded-full flex-1">
                 <button
                   type="button"
                   onClick={() => {
                     setDrawerTab('chat');
                     setReadMsgCount(roomMessages.length);
                   }}
-                  className={`inline-flex items-center justify-center gap-1.5 py-1.5 px-2.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                  className={`inline-flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
                     drawerTab === 'chat'
-                      ? 'bg-[#111827] text-white'
-                      : 'text-[#6B7280] hover:text-[#111827]'
+                      ? 'bg-white text-[#041E49] shadow-2xs'
+                      : 'text-[#444746] hover:text-[#1F1F1F]'
                   }`}
                 >
                   <MessageSquare className="w-3.5 h-3.5" />
                   Chat
                   {unreadChatCount > 0 && (
-                    <span className="px-1.5 py-0.5 rounded-full bg-[#2563EB] text-white text-[10px] font-bold leading-none">
+                    <span className="px-1.5 py-0.5 rounded-full bg-[#0B57D0] text-white text-[10px] font-bold leading-none">
                       {unreadChatCount}
                     </span>
                   )}
@@ -917,10 +919,10 @@ export default function LiveMeetingRoom({
                 <button
                   type="button"
                   onClick={() => setDrawerTab('people')}
-                  className={`inline-flex items-center justify-center gap-1.5 py-1.5 px-2.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                  className={`inline-flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
                     drawerTab === 'people'
-                      ? 'bg-[#111827] text-white'
-                      : 'text-[#6B7280] hover:text-[#111827]'
+                      ? 'bg-white text-[#041E49] shadow-2xs'
+                      : 'text-[#444746] hover:text-[#1F1F1F]'
                   }`}
                 >
                   <Users className="w-3.5 h-3.5" />
@@ -931,7 +933,7 @@ export default function LiveMeetingRoom({
                 type="button"
                 onClick={() => setIsDrawerOpen(false)}
                 aria-label="Close drawer"
-                className="p-1.5 text-gray-400 hover:text-gray-700 rounded-lg cursor-pointer"
+                className="p-1.5 text-[#5F6368] hover:text-[#1F1F1F] hover:bg-[#F0F4F9] rounded-full cursor-pointer transition-colors"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -942,10 +944,10 @@ export default function LiveMeetingRoom({
                 <div className="flex-1 overflow-y-auto p-4 space-y-3">
                   {roomMessages.length === 0 ? (
                     <div className="py-12 text-center space-y-1">
-                      <p className="text-xs font-medium text-[#6B7280]">
+                      <p className="text-xs font-medium text-[#444746]">
                         No messages yet
                       </p>
-                      <p className="text-[11px] text-gray-400">
+                      <p className="text-[11px] text-[#5F6368]">
                         Messages sent here are synced live across everyone in the
                         room.
                       </p>
@@ -956,22 +958,22 @@ export default function LiveMeetingRoom({
                       return (
                         <div
                           key={msg.id}
-                          className={`p-3 rounded-xl border space-y-1 ${
+                          className={`p-3.5 rounded-2xl space-y-1 ${
                             isLocalSender
-                              ? 'bg-blue-50/50 border-blue-200/80'
-                              : 'bg-[#F9FAFB] border-slate-200/80'
+                              ? 'bg-[#D3E3FD]/60 text-[#041E49]'
+                              : 'bg-[#F0F4F9] text-[#1F1F1F]'
                           }`}
                         >
                           <div className="flex items-center justify-between text-[11px]">
-                            <span className="font-semibold text-[#111827]">
+                            <span className="font-semibold">
                               {msg.senderName}
                               {isLocalSender ? ' (You)' : ''}
                             </span>
-                            <span className="font-mono text-[#6B7280]">
+                            <span className="font-mono text-[#5F6368]">
                               {msg.timestamp}
                             </span>
                           </div>
-                          <p className="text-xs text-[#374151] leading-relaxed break-words">
+                          <p className="text-xs leading-relaxed break-words">
                             {msg.text}
                           </p>
                         </div>
@@ -983,7 +985,7 @@ export default function LiveMeetingRoom({
 
                 <form
                   onSubmit={(e) => void handleSendChatMessage(e)}
-                  className="p-3 border-t border-slate-200 flex items-center gap-2 bg-white"
+                  className="p-3 border-t border-[#DDE3EA] flex items-center gap-2 bg-white"
                 >
                   <input
                     type="text"
@@ -991,13 +993,13 @@ export default function LiveMeetingRoom({
                     onChange={(e) => setChatInput(e.target.value)}
                     placeholder="Send a message..."
                     aria-label="Send in-meeting chat message"
-                    className="flex-1 bg-[#F9FAFB] border border-slate-200 focus:border-[#111827] focus:bg-white focus:outline-hidden rounded-xl px-3 py-2 text-xs text-[#111827] placeholder:text-gray-400"
+                    className="flex-1 rounded-full bg-[#F0F4F9] border border-transparent focus:border-[#0B57D0] focus:bg-white focus:ring-2 focus:ring-[#D3E3FD] focus:outline-hidden px-4 py-2 text-xs text-[#1F1F1F] placeholder:text-[#5F6368] transition-all"
                   />
                   <button
                     type="submit"
                     disabled={!chatInput.trim()}
                     aria-label="Send message"
-                    className="p-2 rounded-xl bg-[#111827] hover:bg-gray-800 disabled:opacity-40 text-white transition-colors cursor-pointer"
+                    className="w-9 h-9 rounded-full bg-[#0B57D0] hover:bg-[#0842A0] disabled:opacity-40 text-white flex items-center justify-center transition-colors cursor-pointer shrink-0"
                   >
                     <Send className="w-3.5 h-3.5" />
                   </button>
@@ -1006,30 +1008,30 @@ export default function LiveMeetingRoom({
             ) : (
               /* PEOPLE TAB */
               <div className="flex-1 overflow-y-auto p-4 space-y-2.5">
-                <div className="flex items-center justify-between p-2.5 rounded-xl bg-[#F9FAFB] border border-slate-200">
+                <div className="flex items-center justify-between p-3 rounded-2xl bg-[#F8FAFD] border border-[#DDE3EA]">
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <div className="w-8 h-8 rounded-full bg-white border border-slate-200 flex items-center justify-center text-xs font-bold text-[#111827] shrink-0">
+                    <div className="w-8 h-8 rounded-full bg-[#D3E3FD] flex items-center justify-center text-xs font-bold text-[#041E49] shrink-0">
                       {localInitials}
                     </div>
                     <div className="min-w-0">
-                      <p className="text-xs font-semibold text-[#111827] truncate">
+                      <p className="text-xs font-semibold text-[#1F1F1F] truncate">
                         {session.participantName} (You)
                       </p>
-                      <p className="text-[11px] text-[#6B7280]">
+                      <p className="text-[11px] text-[#5F6368]">
                         {isScreenSharing ? 'Presenting screen' : 'In meeting'}
                       </p>
                     </div>
                   </div>
-                  <div className="flex items-center gap-1.5 text-gray-500">
+                  <div className="flex items-center gap-1.5 text-[#5F6368]">
                     {micOn ? (
-                      <Mic className="w-3.5 h-3.5 text-emerald-600" />
+                      <Mic className="w-3.5 h-3.5 text-[#137333]" />
                     ) : (
-                      <MicOff className="w-3.5 h-3.5 text-red-500" />
+                      <MicOff className="w-3.5 h-3.5 text-[#B3261E]" />
                     )}
                     {camOn ? (
-                      <Video className="w-3.5 h-3.5 text-emerald-600" />
+                      <Video className="w-3.5 h-3.5 text-[#137333]" />
                     ) : (
-                      <VideoOff className="w-3.5 h-3.5 text-gray-400" />
+                      <VideoOff className="w-3.5 h-3.5 text-[#5F6368]" />
                     )}
                   </div>
                 </div>
@@ -1044,33 +1046,33 @@ export default function LiveMeetingRoom({
                   return (
                     <div
                       key={remote.peerId || remote.id}
-                      className="flex items-center justify-between p-2.5 rounded-xl bg-[#F9FAFB] border border-slate-200"
+                      className="flex items-center justify-between p-3 rounded-2xl bg-[#F8FAFD] border border-[#DDE3EA]"
                     >
                       <div className="flex items-center gap-2.5 min-w-0">
-                        <div className="w-8 h-8 rounded-full bg-white border border-slate-200 flex items-center justify-center text-xs font-bold text-[#111827] shrink-0">
+                        <div className="w-8 h-8 rounded-full bg-[#F0F4F9] border border-[#DDE3EA] flex items-center justify-center text-xs font-bold text-[#1F1F1F] shrink-0">
                           {getParticipantInitials(remote.name)}
                         </div>
                         <div className="min-w-0">
-                          <p className="text-xs font-semibold text-[#111827] truncate">
+                          <p className="text-xs font-semibold text-[#1F1F1F] truncate">
                             {remote.name}
                           </p>
-                          <p className="text-[11px] text-[#6B7280]">
+                          <p className="text-[11px] text-[#5F6368]">
                             {remote.isScreenSharing
                               ? 'Presenting screen'
                               : 'Connected'}
                           </p>
                         </div>
                       </div>
-                      <div className="flex items-center gap-1.5 text-gray-500">
+                      <div className="flex items-center gap-1.5 text-[#5F6368]">
                         {isMuted ? (
-                          <MicOff className="w-3.5 h-3.5 text-red-500" />
+                          <MicOff className="w-3.5 h-3.5 text-[#B3261E]" />
                         ) : (
-                          <Mic className="w-3.5 h-3.5 text-emerald-600" />
+                          <Mic className="w-3.5 h-3.5 text-[#137333]" />
                         )}
                         {isCamOff ? (
-                          <VideoOff className="w-3.5 h-3.5 text-gray-400" />
+                          <VideoOff className="w-3.5 h-3.5 text-[#5F6368]" />
                         ) : (
-                          <Video className="w-3.5 h-3.5 text-emerald-600" />
+                          <Video className="w-3.5 h-3.5 text-[#137333]" />
                         )}
                       </div>
                     </div>
@@ -1082,19 +1084,19 @@ export default function LiveMeetingRoom({
         )}
       </div>
 
-      {/* BOTTOM FLOATING CONTROL BAR (Google Meet style) */}
+      {/* BOTTOM FLOATING CONTROL DOCK (Material Design 3 Google Meet style) */}
       <footer className="pb-5 pt-1 px-4 flex items-center justify-center shrink-0">
-        <div className="bg-white border border-slate-200 shadow-lg rounded-full px-4 py-2.5 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+        <div className="rounded-full bg-white/95 backdrop-blur-md border border-[#E1E7F0] shadow-lg px-3 py-2 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
           {/* Mic Toggle */}
           <button
             type="button"
             onClick={() => void handleToggleMic()}
             aria-label={micOn ? 'Mute microphone' : 'Unmute microphone'}
             title={micOn ? 'Mute microphone' : 'Unmute microphone'}
-            className={`w-10 h-10 rounded-full flex items-center justify-center border transition-colors cursor-pointer ${
+            className={`w-11 h-11 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
               micOn
-                ? 'bg-slate-100 hover:bg-slate-200 text-[#111827] border-slate-200'
-                : 'bg-red-50 hover:bg-red-100 text-red-600 border-red-200'
+                ? 'bg-[#F0F4F9] hover:bg-[#E1E7F0]/70 text-[#1F1F1F]'
+                : 'bg-[#FCE8E6] hover:bg-[#F9D2CE] text-[#B3261E]'
             }`}
           >
             {micOn ? (
@@ -1110,10 +1112,10 @@ export default function LiveMeetingRoom({
             onClick={() => void handleToggleCam()}
             aria-label={camOn ? 'Turn off camera' : 'Turn on camera'}
             title={camOn ? 'Turn off camera' : 'Turn on camera'}
-            className={`w-10 h-10 rounded-full flex items-center justify-center border transition-colors cursor-pointer ${
+            className={`w-11 h-11 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
               camOn
-                ? 'bg-slate-100 hover:bg-slate-200 text-[#111827] border-slate-200'
-                : 'bg-red-50 hover:bg-red-100 text-red-600 border-red-200'
+                ? 'bg-[#F0F4F9] hover:bg-[#E1E7F0]/70 text-[#1F1F1F]'
+                : 'bg-[#FCE8E6] hover:bg-[#F9D2CE] text-[#B3261E]'
             }`}
           >
             {camOn ? (
@@ -1133,10 +1135,10 @@ export default function LiveMeetingRoom({
             title={
               isScreenSharing ? 'Stop presenting screen' : 'Present screen or slides'
             }
-            className={`inline-flex items-center gap-1.5 px-3.5 h-10 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
+            className={`inline-flex items-center gap-1.5 px-4 h-11 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
               isScreenSharing
-                ? 'bg-blue-50 text-[#2563EB] border-blue-200'
-                : 'bg-slate-100 hover:bg-slate-200 text-[#111827] border-slate-200'
+                ? 'bg-[#D3E3FD] text-[#041E49]'
+                : 'bg-[#F0F4F9] hover:bg-[#E1E7F0]/70 text-[#1F1F1F]'
             }`}
           >
             {isScreenSharing ? (
@@ -1158,9 +1160,9 @@ export default function LiveMeetingRoom({
               type="button"
               onClick={startRecording}
               aria-label="Start recording meeting"
-              className="inline-flex items-center gap-1.5 px-3.5 h-10 rounded-full text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-[#111827] border border-slate-200 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 h-11 rounded-full text-xs font-semibold bg-[#F0F4F9] hover:bg-[#E1E7F0]/70 text-[#1F1F1F] transition-colors cursor-pointer"
             >
-              <CircleDot className="w-4 h-4 text-red-600" />
+              <CircleDot className="w-4 h-4 text-[#DC2626]" />
               <span>Record</span>
             </button>
           ) : isPaused ? (
@@ -1168,7 +1170,7 @@ export default function LiveMeetingRoom({
               type="button"
               onClick={resumeRecording}
               aria-label="Resume recording"
-              className="inline-flex items-center gap-1.5 px-3.5 h-10 rounded-full text-xs font-semibold bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 h-11 rounded-full text-xs font-semibold bg-[#FEF7E0] hover:bg-[#F3DFB2] text-[#B06000] transition-colors cursor-pointer"
             >
               <Play className="w-3.5 h-3.5 fill-current" />
               <span>Resume Rec</span>
@@ -1178,7 +1180,7 @@ export default function LiveMeetingRoom({
               type="button"
               onClick={pauseRecording}
               aria-label="Pause recording"
-              className="inline-flex items-center gap-1.5 px-3.5 h-10 rounded-full text-xs font-semibold bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 h-11 rounded-full text-xs font-semibold bg-[#FCE8E6] hover:bg-[#F9D2CE] text-[#B3261E] transition-colors cursor-pointer"
             >
               <Pause className="w-3.5 h-3.5" />
               <span>Pause Rec</span>
@@ -1199,29 +1201,29 @@ export default function LiveMeetingRoom({
             }}
             aria-label="Toggle chat and participants drawer"
             title="Chat & People"
-            className={`relative w-10 h-10 rounded-full flex items-center justify-center border transition-colors cursor-pointer ${
+            className={`relative w-11 h-11 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
               isDrawerOpen
-                ? 'bg-blue-50 text-[#2563EB] border-blue-200'
-                : 'bg-slate-100 hover:bg-slate-200 text-[#111827] border-slate-200'
+                ? 'bg-[#D3E3FD] text-[#041E49]'
+                : 'bg-[#F0F4F9] hover:bg-[#E1E7F0]/70 text-[#1F1F1F]'
             }`}
           >
             <MessageSquare className="w-4 h-4" />
             {unreadChatCount > 0 && (
               <span
                 data-testid="unread-chat-badge"
-                className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[#2563EB] text-white text-[10px] font-bold flex items-center justify-center shadow-2xs"
+                className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[#0B57D0] text-white text-[10px] font-bold flex items-center justify-center shadow-2xs"
               >
                 {unreadChatCount > 9 ? '9+' : unreadChatCount}
               </span>
             )}
           </button>
 
-          {/* Red End Meeting Button */}
+          {/* Red End Meeting Pill Button */}
           <button
             type="button"
             disabled={isEnding}
             onClick={() => void handleEndMeetingClick()}
-            className="inline-flex items-center gap-2 px-5 h-10 rounded-full text-xs font-semibold bg-red-600 hover:bg-red-700 disabled:opacity-60 text-white shadow-xs transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 px-5 h-11 rounded-full text-xs font-semibold bg-[#DC2626] hover:bg-[#B91C1C] disabled:opacity-60 text-white shadow-xs transition-colors cursor-pointer"
           >
             {isEnding ? (
               <>

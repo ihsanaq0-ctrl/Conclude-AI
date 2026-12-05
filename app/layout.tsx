@@ -1,15 +1,24 @@
 import type {Metadata} from 'next';
-import {Plus_Jakarta_Sans, JetBrains_Mono} from 'next/font/google';
+import {Plus_Jakarta_Sans, Inter, JetBrains_Mono} from 'next/font/google';
 import './globals.css';
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
+  weight: ['500', '600', '700'],
+  variable: '--font-display',
+  display: 'swap',
+});
+
+const inter = Inter({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
   variable: '--font-sans',
   display: 'swap',
 });
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
+  weight: ['400', '500', '600'],
   variable: '--font-mono',
   display: 'swap',
 });
@@ -34,10 +43,13 @@ export const metadata: Metadata = {
 
 export default function RootLayout({children}: {children: React.ReactNode}) {
   return (
-    <html lang="en" className={`${plusJakarta.variable} ${jetbrainsMono.variable}`}>
+    <html
+      lang="en"
+      className={`${plusJakarta.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+    >
       <body
         suppressHydrationWarning
-        className="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-blue-600/15 selection:text-blue-900 min-h-screen"
+        className="bg-[#F0F4F9] text-[#1F1F1F] font-sans antialiased selection:bg-[#D3E3FD] selection:text-[#041E49] min-h-screen"
       >
         {children}
       </body>

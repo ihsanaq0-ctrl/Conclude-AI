@@ -223,17 +223,17 @@ export default function ExportModal({
       aria-modal="true"
       aria-labelledby="export-modal-title"
     >
-      <div className="w-full max-w-xl bg-white border border-gray-200 rounded-2xl shadow-xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+      <div className="w-full max-w-xl rounded-3xl bg-white shadow-2xl border border-[#E1E7F0] overflow-hidden animate-in fade-in zoom-in-95 duration-150">
         {/* Modal Header */}
-        <div className="px-6 py-4 border-b border-gray-200 flex items-center justify-between gap-4">
+        <div className="px-6 py-4 border-b border-[#DDE3EA] flex items-center justify-between gap-4">
           <div className="min-w-0">
             <h2
               id="export-modal-title"
-              className="text-base font-bold text-[#111827] tracking-tight"
+              className="text-base font-bold text-[#1F1F1F] tracking-tight font-display"
             >
               Export &amp; Dispatch
             </h2>
-            <p className="text-xs text-[#6B7280] truncate mt-0.5">
+            <p className="text-xs text-[#5F6368] truncate mt-0.5">
               {meeting.title} · {meeting.date}
             </p>
           </div>
@@ -241,7 +241,7 @@ export default function ExportModal({
             type="button"
             onClick={onClose}
             aria-label="Close export modal"
-            className="p-1.5 rounded-lg text-[#6B7280] hover:text-[#111827] hover:bg-gray-100 transition-colors cursor-pointer"
+            className="p-2 rounded-full text-[#5F6368] hover:text-[#1F1F1F] hover:bg-[#F0F4F9] transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -251,13 +251,13 @@ export default function ExportModal({
           {/* SECTION 1: Download Reports */}
           <section className="space-y-3">
             <div className="flex items-center justify-between">
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-[#6B7280]">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-[#5F6368]">
                 1. Download Reports
               </h3>
               {downloadFeedback && (
                 <span
                   role="status"
-                  className="text-xs font-medium text-emerald-700"
+                  className="text-xs font-medium text-[#137333]"
                 >
                   {downloadFeedback}
                 </span>
@@ -268,16 +268,16 @@ export default function ExportModal({
               <button
                 type="button"
                 onClick={handlePdfExport}
-                className="flex flex-col items-start gap-2 p-3.5 rounded-xl bg-[#F9FAFB] hover:bg-white border border-gray-200 hover:border-gray-300 text-left transition-all cursor-pointer group"
+                className="flex flex-col items-start gap-2.5 p-4 rounded-2xl bg-[#F8FAFD] hover:bg-[#F0F4F9] border border-[#DDE3EA] text-left transition-all cursor-pointer group"
               >
-                <span className="w-8 h-8 rounded-lg bg-white border border-gray-200 flex items-center justify-center text-[#111827] group-hover:text-[#2563EB] group-hover:border-blue-200 transition-colors">
+                <span className="w-9 h-9 rounded-xl bg-white border border-[#DDE3EA] flex items-center justify-center text-[#0B57D0] group-hover:bg-[#D3E3FD] group-hover:text-[#041E49] transition-colors">
                   <FileDown className="w-4 h-4" />
                 </span>
                 <div>
-                  <p className="text-xs font-semibold text-[#111827]">
+                  <p className="text-xs font-semibold text-[#1F1F1F]">
                     Save as PDF
                   </p>
-                  <p className="text-[11px] text-[#6B7280] mt-0.5">
+                  <p className="text-[11px] text-[#5F6368] mt-0.5">
                     Print-ready audit doc
                   </p>
                 </div>
@@ -286,16 +286,16 @@ export default function ExportModal({
               <button
                 type="button"
                 onClick={handleMarkdownExport}
-                className="flex flex-col items-start gap-2 p-3.5 rounded-xl bg-[#F9FAFB] hover:bg-white border border-gray-200 hover:border-gray-300 text-left transition-all cursor-pointer group"
+                className="flex flex-col items-start gap-2.5 p-4 rounded-2xl bg-[#F8FAFD] hover:bg-[#F0F4F9] border border-[#DDE3EA] text-left transition-all cursor-pointer group"
               >
-                <span className="w-8 h-8 rounded-lg bg-white border border-gray-200 flex items-center justify-center text-[#111827] group-hover:text-[#2563EB] group-hover:border-blue-200 transition-colors">
+                <span className="w-9 h-9 rounded-xl bg-white border border-[#DDE3EA] flex items-center justify-center text-[#0B57D0] group-hover:bg-[#D3E3FD] group-hover:text-[#041E49] transition-colors">
                   <FileText className="w-4 h-4" />
                 </span>
                 <div>
-                  <p className="text-xs font-semibold text-[#111827]">
+                  <p className="text-xs font-semibold text-[#1F1F1F]">
                     Download Markdown
                   </p>
-                  <p className="text-[11px] text-[#6B7280] mt-0.5">
+                  <p className="text-[11px] text-[#5F6368] mt-0.5">
                     Clean .md MoM file
                   </p>
                 </div>
@@ -304,16 +304,16 @@ export default function ExportModal({
               <button
                 type="button"
                 onClick={handleIcsExport}
-                className="flex flex-col items-start gap-2 p-3.5 rounded-xl bg-[#F9FAFB] hover:bg-white border border-gray-200 hover:border-gray-300 text-left transition-all cursor-pointer group"
+                className="flex flex-col items-start gap-2.5 p-4 rounded-2xl bg-[#F8FAFD] hover:bg-[#F0F4F9] border border-[#DDE3EA] text-left transition-all cursor-pointer group"
               >
-                <span className="w-8 h-8 rounded-lg bg-white border border-gray-200 flex items-center justify-center text-[#111827] group-hover:text-[#2563EB] group-hover:border-blue-200 transition-colors">
+                <span className="w-9 h-9 rounded-xl bg-white border border-[#DDE3EA] flex items-center justify-center text-[#0B57D0] group-hover:bg-[#D3E3FD] group-hover:text-[#041E49] transition-colors">
                   <CalendarPlus className="w-4 h-4" />
                 </span>
                 <div>
-                  <p className="text-xs font-semibold text-[#111827]">
+                  <p className="text-xs font-semibold text-[#1F1F1F]">
                     Add to Calendar
                   </p>
-                  <p className="text-[11px] text-[#6B7280] mt-0.5">
+                  <p className="text-[11px] text-[#5F6368] mt-0.5">
                     Action items (.ics)
                   </p>
                 </div>
@@ -322,26 +322,26 @@ export default function ExportModal({
           </section>
 
           {/* SECTION 2: Quick Copy */}
-          <section className="space-y-2.5 pt-1 border-t border-gray-100">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-[#6B7280] pt-3">
+          <section className="space-y-2.5 pt-1 border-t border-[#DDE3EA]">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-[#5F6368] pt-3">
               2. Quick Copy
             </h3>
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-xl bg-[#F9FAFB] border border-gray-200">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-[#F8FAFD] border border-[#DDE3EA]">
               <div className="space-y-0.5">
-                <p className="text-xs font-semibold text-[#111827]">
+                <p className="text-xs font-semibold text-[#1F1F1F]">
                   Slack, Jira &amp; Email Summary
                 </p>
-                <p className="text-[11px] text-[#6B7280]">
+                <p className="text-[11px] text-[#5F6368]">
                   Copies decisions &amp; {approvedCount > 0 ? `${approvedCount} approved` : `${meeting.actionItems.length}`} action items ready to paste.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={handleCopySummary}
-                className={`inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold border transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                className={`inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold border transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                   copied
-                    ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                    : 'bg-white hover:bg-gray-50 text-[#111827] border-gray-200'
+                    ? 'bg-[#E6F4EA] text-[#137333] border-[#CEEAD6]'
+                    : 'bg-white hover:bg-[#F0F4F9] text-[#041E49] border-[#DDE3EA]'
                 }`}
               >
                 {copied ? (
@@ -360,13 +360,13 @@ export default function ExportModal({
           </section>
 
           {/* SECTION 3: Active Webhook Dispatch */}
-          <section className="space-y-3 pt-1 border-t border-gray-100">
+          <section className="space-y-3 pt-1 border-t border-[#DDE3EA]">
             <div className="flex items-center justify-between pt-3">
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-[#6B7280] flex items-center gap-1.5">
-                <Webhook className="w-3.5 h-3.5 text-[#2563EB]" />
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-[#5F6368] flex items-center gap-1.5">
+                <Webhook className="w-3.5 h-3.5 text-[#0B57D0]" />
                 3. Active Webhook Dispatch
               </h3>
-              <span className="text-[11px] text-[#6B7280]">
+              <span className="text-[11px] text-[#5F6368]">
                 Slack · Discord · Zapier · Jira
               </span>
             </div>
@@ -386,12 +386,12 @@ export default function ExportModal({
                   onChange={(e) => handleWebhookUrlChange(e.target.value)}
                   disabled={isDispatching}
                   placeholder="https://hooks.slack.com/services/... or Zapier webhook URL"
-                  className="w-full bg-[#F9FAFB] border border-gray-200 focus:border-[#111827] focus:bg-white focus:outline-hidden rounded-xl px-3.5 py-2.5 text-xs text-[#111827] placeholder:text-gray-400 transition-colors"
+                  className="w-full bg-[#F8FAFD] border border-[#DDE3EA] focus:border-[#0B57D0] focus:bg-white focus:ring-2 focus:ring-[#D3E3FD] focus:outline-hidden rounded-xl px-3.5 py-2.5 text-xs text-[#1F1F1F] placeholder:text-[#5F6368] transition-all"
                 />
               </div>
 
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <label className="inline-flex items-center gap-2 text-xs text-[#374151] cursor-pointer select-none">
+                <label className="inline-flex items-center gap-2 text-xs text-[#444746] cursor-pointer select-none">
                   <input
                     type="checkbox"
                     checked={approvedOnly}
@@ -399,11 +399,11 @@ export default function ExportModal({
                       setApprovedOnly(e.target.checked);
                       setDispatchResult(null);
                     }}
-                    className="w-4 h-4 rounded border-gray-300 text-[#111827] focus:ring-[#111827] cursor-pointer"
+                    className="w-4 h-4 rounded border-[#DDE3EA] accent-[#0B57D0] cursor-pointer"
                   />
                   <span>
                     Approved Action Items Only{' '}
-                    <span className="text-[#6B7280]">
+                    <span className="text-[#5F6368]">
                       ({approvedOnly ? approvedCount : meeting.actionItems.length} of{' '}
                       {meeting.actionItems.length})
                     </span>
@@ -413,7 +413,7 @@ export default function ExportModal({
                 <button
                   type="submit"
                   disabled={isDispatching || !webhookUrl.trim()}
-                  className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-[#111827] hover:bg-gray-800 disabled:opacity-45 text-white transition-colors cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-full text-xs font-semibold bg-[#0B57D0] hover:bg-[#0842A0] disabled:opacity-45 text-white transition-colors cursor-pointer whitespace-nowrap"
                 >
                   {isDispatching ? (
                     <>
@@ -432,16 +432,16 @@ export default function ExportModal({
               {dispatchResult && (
                 <div
                   role={dispatchResult.type === 'error' ? 'alert' : 'status'}
-                  className={`p-3 rounded-xl border text-xs flex items-start gap-2 ${
+                  className={`p-3.5 rounded-2xl border text-xs flex items-start gap-2 ${
                     dispatchResult.type === 'success'
-                      ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
-                      : 'bg-red-50 border-red-200 text-red-700'
+                      ? 'bg-[#E6F4EA] border-[#CEEAD6] text-[#137333]'
+                      : 'bg-[#FCE8E6]/70 border-[#F5C2C0] text-[#B3261E]'
                   }`}
                 >
                   {dispatchResult.type === 'success' ? (
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-4 h-4 text-[#137333] shrink-0 mt-0.5" />
                   ) : (
-                    <AlertCircle className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
+                    <AlertCircle className="w-4 h-4 text-[#B3261E] shrink-0 mt-0.5" />
                   )}
                   <span>{dispatchResult.message}</span>
                 </div>

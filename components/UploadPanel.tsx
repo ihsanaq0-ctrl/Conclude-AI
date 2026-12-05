@@ -469,10 +469,10 @@ export default function UploadPanel({
     <section className="max-w-2xl mx-auto px-4 sm:px-6 py-12">
       {/* Clean Centered Heading */}
       <div className="text-center mb-8">
-        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#111827]">
-          New Meeting
+        <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#1F1F1F]">
+          Upload or Record
         </h1>
-        <p className="mt-2 text-sm text-[#6B7280]">
+        <p className="mt-2 text-sm text-[#444746]">
           Record a live conversation or upload a recording to save permanently in your
           browser and analyze with Conclude AI whenever you are ready.
         </p>
@@ -482,9 +482,9 @@ export default function UploadPanel({
       <div className="mb-5">
         <label
           htmlFor="new-meeting-title"
-          className="block text-xs font-medium text-[#374151] mb-1.5"
+          className="block text-xs font-medium text-[#444746] mb-1.5"
         >
-          Meeting Title <span className="text-[#6B7280] font-normal">(optional)</span>
+          Meeting Title <span className="text-[#5F6368] font-normal">(optional)</span>
         </label>
         <input
           id="new-meeting-title"
@@ -493,7 +493,7 @@ export default function UploadPanel({
           onChange={(e) => setMeetingTitleInput(e.target.value)}
           placeholder="e.g., Weekly Product Sync or Architecture Review"
           disabled={isAnalyzing || isRecording || isSavingOnly}
-          className="w-full bg-white border border-gray-200 focus:border-[#111827] focus:outline-hidden rounded-lg px-3.5 py-2 text-sm text-[#111827] placeholder:text-gray-400 transition-colors"
+          className="w-full bg-[#F8FAFD] border border-[#DDE3EA] focus:border-[#0B57D0] focus:ring-2 focus:ring-[#D3E3FD] focus:bg-white focus:outline-hidden rounded-xl px-4 py-2.5 text-sm text-[#1F1F1F] placeholder:text-[#5F6368] transition-all"
         />
       </div>
 
@@ -501,7 +501,7 @@ export default function UploadPanel({
       <div
         role="tablist"
         aria-label="New meeting input method"
-        className="grid grid-cols-2 p-1 bg-[#F9FAFB] border border-gray-200 rounded-xl mb-6"
+        className="grid grid-cols-2 p-1 bg-[#F0F4F9] rounded-full mb-6"
       >
         <button
           type="button"
@@ -512,10 +512,10 @@ export default function UploadPanel({
             setActiveTab('record');
             setApiError(null);
           }}
-          className={`inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+          className={`inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-full text-xs font-semibold transition-all cursor-pointer ${
             activeTab === 'record'
-              ? 'bg-white text-[#111827] shadow-2xs border border-gray-200/80'
-              : 'text-[#6B7280] hover:text-[#111827]'
+              ? 'bg-white text-[#041E49] shadow-2xs'
+              : 'text-[#444746] hover:text-[#1F1F1F]'
           }`}
         >
           <Mic className="w-3.5 h-3.5" />
@@ -531,10 +531,10 @@ export default function UploadPanel({
             setActiveTab('upload');
             setApiError(null);
           }}
-          className={`inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+          className={`inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-full text-xs font-semibold transition-all cursor-pointer ${
             activeTab === 'upload'
-              ? 'bg-white text-[#111827] shadow-2xs border border-gray-200/80'
-              : 'text-[#6B7280] hover:text-[#111827]'
+              ? 'bg-white text-[#041E49] shadow-2xs'
+              : 'text-[#444746] hover:text-[#1F1F1F]'
           }`}
         >
           <UploadCloud className="w-3.5 h-3.5" />
@@ -543,20 +543,20 @@ export default function UploadPanel({
       </div>
 
       {/* Main Surface */}
-      <div className="bg-white border border-gray-200 rounded-2xl p-6 sm:p-8 shadow-2xs space-y-6">
+      <div className="bg-white border border-[#E1E7F0] rounded-3xl p-6 sm:p-8 shadow-[0_1px_3px_rgba(0,0,0,0.03)] space-y-6">
         {/* TAB 1: RECORD MEETING (LIVE) */}
         {activeTab === 'record' && (
           <div className="text-center space-y-6 py-2">
             {/* Capture Source Selector */}
             {!isRecording && !isAnalyzing && (
-              <div className="inline-flex items-center gap-2 p-1 rounded-lg bg-[#F9FAFB] border border-gray-200">
+              <div className="inline-flex items-center gap-1.5 p-1 rounded-full bg-[#F0F4F9]">
                 <button
                   type="button"
                   onClick={() => setCaptureMode('mic')}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer ${
+                  className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${
                     captureMode === 'mic'
-                      ? 'bg-white text-[#111827] shadow-2xs border border-gray-200/70'
-                      : 'text-[#6B7280] hover:text-[#111827]'
+                      ? 'bg-white text-[#041E49] shadow-2xs'
+                      : 'text-[#444746] hover:text-[#1F1F1F]'
                   }`}
                 >
                   <Mic className="w-3.5 h-3.5" />
@@ -565,10 +565,10 @@ export default function UploadPanel({
                 <button
                   type="button"
                   onClick={() => setCaptureMode('screen')}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer ${
+                  className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${
                     captureMode === 'screen'
-                      ? 'bg-white text-[#111827] shadow-2xs border border-gray-200/70'
-                      : 'text-[#6B7280] hover:text-[#111827]'
+                      ? 'bg-white text-[#041E49] shadow-2xs'
+                      : 'text-[#444746] hover:text-[#1F1F1F]'
                   }`}
                 >
                   <Monitor className="w-3.5 h-3.5" />
@@ -582,8 +582,8 @@ export default function UploadPanel({
               <div
                 className={`w-16 h-16 rounded-full flex items-center justify-center border transition-colors ${
                   isRecording
-                    ? 'bg-red-50 border-red-200 text-red-600'
-                    : 'bg-gray-50 border-gray-200 text-[#111827]'
+                    ? 'bg-[#FCE8E6] border-[#F5C2C0] text-[#B3261E]'
+                    : 'bg-[#F0F4F9] border-[#DDE3EA] text-[#0B57D0]'
                 }`}
               >
                 {captureMode === 'screen' ? (
@@ -596,11 +596,11 @@ export default function UploadPanel({
               <div className="space-y-1">
                 <div
                   data-testid="live-recording-timer"
-                  className="text-3xl font-mono font-bold tracking-tight text-[#111827] tabular-nums"
+                  className="text-3xl font-mono font-bold tracking-tight text-[#1F1F1F] tabular-nums"
                 >
                   {formatTimestamp(recordingSeconds)}
                 </div>
-                <p className="text-xs text-[#6B7280]">
+                <p className="text-xs text-[#5F6368]">
                   {isRecording
                     ? 'Recording live... Choose whether to save the recording or analyze immediately when done.'
                     : captureMode === 'screen'
@@ -617,7 +617,7 @@ export default function UploadPanel({
                   type="button"
                   disabled={isAnalyzing || isSavingOnly}
                   onClick={handleStartLiveRecording}
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold bg-[#111827] hover:bg-gray-800 disabled:opacity-50 text-white shadow-xs transition-colors cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-sm font-semibold bg-[#0B57D0] hover:bg-[#0842A0] disabled:opacity-50 text-white shadow-xs transition-colors cursor-pointer"
                 >
                   <Mic className="w-4 h-4" />
                   Start Recording
@@ -627,15 +627,15 @@ export default function UploadPanel({
                   <button
                     type="button"
                     onClick={() => handleStopRecording('save_only')}
-                    className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-xs font-semibold bg-white hover:bg-gray-50 text-[#111827] border border-gray-200 shadow-2xs transition-colors cursor-pointer"
+                    className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full text-xs font-semibold bg-[#F0F4F9] hover:bg-[#E4ECF7] text-[#1F1F1F] border border-[#DDE3EA] transition-colors cursor-pointer"
                   >
-                    <Save className="w-4 h-4 text-[#2563EB]" />
+                    <Save className="w-4 h-4 text-[#0B57D0]" />
                     Stop &amp; Save Recording Only
                   </button>
                   <button
                     type="button"
                     onClick={() => handleStopRecording('analyze')}
-                    className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-xs font-semibold bg-red-600 hover:bg-red-700 text-white shadow-xs transition-colors cursor-pointer"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-xs font-semibold bg-[#DC2626] hover:bg-[#B91C1C] text-white shadow-xs transition-colors cursor-pointer"
                   >
                     <Square className="w-4 h-4 fill-current" />
                     Stop &amp; Analyze Now
@@ -656,12 +656,12 @@ export default function UploadPanel({
               }}
               onDragLeave={() => setIsDragging(false)}
               onDrop={handleDrop}
-              className={`relative border-2 border-dashed rounded-xl p-8 text-center transition-colors ${
+              className={`relative border-2 border-dashed rounded-2xl p-8 text-center transition-colors ${
                 isDragging
-                  ? 'border-[#2563EB] bg-blue-50/40'
+                  ? 'border-[#0B57D0] bg-[#D3E3FD]/30'
                   : selectedFile
-                  ? 'border-emerald-300 bg-emerald-50/30'
-                  : 'border-gray-200 hover:border-gray-300 bg-[#F9FAFB]'
+                  ? 'border-[#137333]/40 bg-[#E6F4EA]/50'
+                  : 'border-[#DDE3EA] hover:border-[#0B57D0]/50 bg-[#F8FAFD]'
               }`}
             >
               <input
@@ -676,17 +676,17 @@ export default function UploadPanel({
 
               {selectedFile ? (
                 <div className="flex flex-col items-center">
-                  <div className="w-11 h-11 rounded-full bg-emerald-100 border border-emerald-200 flex items-center justify-center text-emerald-700 mb-3">
+                  <div className="w-11 h-11 rounded-full bg-[#E6F4EA] border border-[#137333]/20 flex items-center justify-center text-[#137333] mb-3">
                     {isAudioFile ? (
                       <FileAudio className="w-5 h-5" />
                     ) : (
                       <FileVideo className="w-5 h-5" />
                     )}
                   </div>
-                  <p className="text-sm font-semibold text-[#111827] break-all">
+                  <p className="text-sm font-semibold text-[#1F1F1F] break-all">
                     {selectedFile.name}
                   </p>
-                  <p className="text-xs font-mono text-[#6B7280] mt-1 tabular-nums">
+                  <p className="text-xs font-mono text-[#5F6368] mt-1 tabular-nums">
                     {(selectedFile.size / (1024 * 1024)).toFixed(2)} MB
                   </p>
                   <div className="mt-4 flex items-center gap-2.5">
@@ -694,7 +694,7 @@ export default function UploadPanel({
                       type="button"
                       disabled={isAnalyzing || isSavingOnly}
                       onClick={() => fileInputRef.current?.click()}
-                      className="px-3 py-1.5 rounded-lg text-xs font-medium bg-white hover:bg-gray-50 text-[#374151] border border-gray-200 transition-colors cursor-pointer"
+                      className="px-3.5 py-1.5 rounded-full text-xs font-medium bg-white hover:bg-[#F0F4F9] text-[#444746] border border-[#DDE3EA] transition-colors cursor-pointer"
                     >
                       Replace File
                     </button>
@@ -705,7 +705,7 @@ export default function UploadPanel({
                         onFileSelect(null);
                         setApiError(null);
                       }}
-                      className="px-3 py-1.5 rounded-lg text-xs font-medium text-red-600 hover:bg-red-50 transition-colors cursor-pointer"
+                      className="px-3.5 py-1.5 rounded-full text-xs font-medium text-[#B3261E] hover:bg-[#FCE8E6] transition-colors cursor-pointer"
                     >
                       Remove
                     </button>
@@ -713,19 +713,19 @@ export default function UploadPanel({
                 </div>
               ) : (
                 <div className="flex flex-col items-center">
-                  <div className="w-11 h-11 rounded-full bg-white border border-gray-200 flex items-center justify-center text-[#111827] mb-3 shadow-2xs">
+                  <div className="w-11 h-11 rounded-full bg-white border border-[#DDE3EA] flex items-center justify-center text-[#0B57D0] mb-3 shadow-2xs">
                     <UploadCloud className="w-5 h-5" />
                   </div>
-                  <p className="text-sm font-medium text-[#111827]">
+                  <p className="text-sm font-medium text-[#1F1F1F]">
                     Drop your meeting recording here, or browse
                   </p>
-                  <p className="text-xs text-[#6B7280] mt-1">
+                  <p className="text-xs text-[#5F6368] mt-1">
                     Supports .mp4, .mkv, .webm, .mp3, and .wav
                   </p>
                   <button
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
-                    className="mt-4 px-4 py-2 rounded-lg text-xs font-semibold bg-white hover:bg-gray-50 text-[#111827] border border-gray-200 shadow-2xs transition-colors cursor-pointer"
+                    className="mt-4 px-4 py-2 rounded-full text-xs font-semibold bg-white hover:bg-[#F0F4F9] text-[#0B57D0] border border-[#DDE3EA] shadow-2xs transition-colors cursor-pointer"
                   >
                     Choose File
                   </button>
@@ -734,7 +734,7 @@ export default function UploadPanel({
             </div>
 
             {fileError && (
-              <p role="alert" className="text-xs text-red-600 flex items-center gap-1.5">
+              <p role="alert" className="text-xs text-[#B3261E] flex items-center gap-1.5">
                 <ShieldAlert className="w-4 h-4 shrink-0" />
                 {fileError}
               </p>
@@ -746,9 +746,9 @@ export default function UploadPanel({
                 type="button"
                 disabled={isAnalyzing || isSavingOnly}
                 onClick={handleSaveUploadedFileOnly}
-                className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-xs sm:text-sm font-semibold bg-white hover:bg-gray-50 disabled:opacity-50 text-[#111827] border border-gray-200 shadow-2xs transition-colors cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-full text-xs sm:text-sm font-semibold bg-[#F0F4F9] hover:bg-[#E4ECF7] disabled:opacity-50 text-[#1F1F1F] border border-[#DDE3EA] transition-colors cursor-pointer"
               >
-                <Save className="w-4 h-4 text-[#2563EB]" />
+                <Save className="w-4 h-4 text-[#0B57D0]" />
                 {isSavingOnly ? 'Saving Recording...' : 'Save Recording Only'}
               </button>
 
@@ -756,7 +756,7 @@ export default function UploadPanel({
                 type="button"
                 disabled={isAnalyzing || isSavingOnly}
                 onClick={handleAnalyzeUploadedFile}
-                className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-xs sm:text-sm font-semibold bg-[#111827] hover:bg-gray-800 disabled:opacity-50 text-white shadow-xs transition-colors cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-full text-xs sm:text-sm font-semibold bg-gradient-to-r from-[#0B57D0] to-[#4F46E5] hover:opacity-95 disabled:opacity-50 text-white shadow-xs transition-all cursor-pointer"
               >
                 <Sparkles className="w-4 h-4" />
                 {isAnalyzing ? 'Analyzing Recording...' : 'Save & Analyze Now'}
@@ -770,20 +770,20 @@ export default function UploadPanel({
           <div
             role="status"
             aria-live="polite"
-            className="bg-blue-50/60 border border-blue-200 rounded-xl p-4 space-y-2.5"
+            className="bg-[#D3E3FD]/35 border border-[#D3E3FD] rounded-2xl p-4 space-y-2.5"
           >
-            <div className="flex items-center justify-between text-xs font-medium text-blue-800">
+            <div className="flex items-center justify-between text-xs font-medium text-[#041E49]">
               <span className="flex items-center gap-2">
-                <Loader2 className="w-4 h-4 animate-spin text-[#2563EB] shrink-0" />
+                <Loader2 className="w-4 h-4 animate-spin text-[#0B57D0] shrink-0" />
                 <span>{progressText || ANALYSIS_STAGES[stageIndex]}</span>
               </span>
               <span className="font-mono tabular-nums">
                 {Math.min(100, Math.max(0, progressPercent))}%
               </span>
             </div>
-            <div className="w-full h-1.5 bg-blue-100 rounded-full overflow-hidden">
+            <div className="w-full h-1.5 bg-[#D3E3FD] rounded-full overflow-hidden">
               <div
-                className="h-full bg-[#2563EB] transition-all duration-300"
+                className="h-full bg-[#0B57D0] transition-all duration-300"
                 style={{
                   width: `${Math.min(100, Math.max(5, progressPercent))}%`,
                 }}
@@ -796,17 +796,17 @@ export default function UploadPanel({
         {apiError && (
           <div
             role="alert"
-            className="p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 space-y-2.5"
+            className="p-4 rounded-2xl bg-[#FCE8E6] border border-[#F5C2C0] text-[#8C1D18] space-y-2.5"
           >
             <div className="flex items-start gap-2">
-              <ShieldAlert className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
+              <ShieldAlert className="w-4 h-4 text-[#B3261E] shrink-0 mt-0.5" />
               <p className="text-xs leading-relaxed">{apiError}</p>
             </div>
             {selectedFile && !isAnalyzing && (
               <button
                 type="button"
                 onClick={() => void runGeminiAnalysis(selectedFile, false)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white hover:bg-red-50 text-red-700 border border-red-200 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white hover:bg-[#FCE8E6] text-[#B3261E] border border-[#F5C2C0] transition-colors cursor-pointer"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 Try Again
@@ -816,14 +816,14 @@ export default function UploadPanel({
         )}
 
         {/* Collapsed Optional Custom Glossary Toggle */}
-        <div className="pt-4 border-t border-gray-100">
+        <div className="pt-4 border-t border-[#E1E7F0]">
           <button
             type="button"
             onClick={() => setShowGlossary((prev) => !prev)}
-            className="w-full flex items-center justify-between text-xs font-medium text-[#6B7280] hover:text-[#111827] transition-colors cursor-pointer py-1"
+            className="w-full flex items-center justify-between text-xs font-medium text-[#5F6368] hover:text-[#1F1F1F] transition-colors cursor-pointer py-1"
           >
             <span className="flex items-center gap-1.5">
-              <Tag className="w-3.5 h-3.5 text-gray-400" />
+              <Tag className="w-3.5 h-3.5 text-[#5F6368]" />
               Optional: Add custom terms or names ({glossaryTerms.length})
             </span>
             {showGlossary ? (
@@ -834,8 +834,8 @@ export default function UploadPanel({
           </button>
 
           {showGlossary && (
-            <div className="mt-3 pt-3 border-t border-gray-100 space-y-3">
-              <p className="text-xs text-[#6B7280]">
+            <div className="mt-3 pt-3 border-t border-[#E1E7F0] space-y-3">
+              <p className="text-xs text-[#5F6368]">
                 Help Gemini spell domain acronyms, technical terms, or teammate names
                 accurately.
               </p>
@@ -847,11 +847,11 @@ export default function UploadPanel({
                   onChange={(e) => setGlossaryInput(e.target.value)}
                   onKeyDown={handleGlossaryKeyDown}
                   placeholder="e.g., Envoy Proxy, FinOps, Q4 Roadmap, Sana Zahir"
-                  className="flex-1 bg-[#F9FAFB] border border-gray-200 focus:border-[#111827] focus:bg-white focus:outline-hidden rounded-lg px-3 py-1.5 text-xs text-[#111827] placeholder:text-gray-400"
+                  className="flex-1 bg-[#F8FAFD] border border-[#DDE3EA] focus:border-[#0B57D0] focus:ring-2 focus:ring-[#D3E3FD] focus:bg-white focus:outline-hidden rounded-xl px-3.5 py-1.5 text-xs text-[#1F1F1F] placeholder:text-[#5F6368]"
                 />
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-medium bg-gray-100 hover:bg-gray-200 text-[#374151] border border-gray-200 transition-colors shrink-0 cursor-pointer"
+                  className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#F0F4F9] hover:bg-[#E4ECF7] text-[#1F1F1F] border border-[#DDE3EA] transition-colors shrink-0 cursor-pointer"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   Add
@@ -865,14 +865,14 @@ export default function UploadPanel({
                 {glossaryTerms.map((term) => (
                   <span
                     key={term}
-                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs text-[#374151] bg-[#F9FAFB] border border-gray-200"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs text-[#444746] bg-[#F0F4F9] border border-[#DDE3EA]"
                   >
                     <span>{term}</span>
                     <button
                       type="button"
                       onClick={() => handleRemoveTerm(term)}
                       aria-label={`Remove ${term} from glossary`}
-                      className="text-gray-400 hover:text-red-600 transition-colors cursor-pointer"
+                      className="text-[#5F6368] hover:text-[#B3261E] transition-colors cursor-pointer"
                     >
                       <X className="w-3 h-3" />
                     </button>
